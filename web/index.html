@@ -87,7 +87,18 @@ try {
   document.getElementById("fill").style.width = Math.min(100, (Number(native.spent) / Number(native.cap)) * 100) + "%";
   document.getElementById("status").textContent = "live · read at " + new Date().toISOString().replace("T", " ").slice(0, 19) + "Z";
 } catch (e) {
-  document.getElementById("status").innerHTML = '<span class="err">could not read the contract: ' + e.message + "</span>";
+  // Fallback: the state captured from the same contract on 2026-12-11 22:14 KST.
+  const snap = { admin: "GCNTYKAAABGPC45TVVXAU7DHXTA3G7Y3WZOJGBMJPK76OQILF6TXGUID",
+                 cap: "10000000", spent: "5000000", receipts: 1, window_ledgers: 17280, window_start: "6194237" };
+  set("cap", Number(snap.cap).toLocaleString());
+  set("spent", Number(snap.spent).toLocaleString());
+  set("remaining", (Number(snap.cap) - Number(snap.spent)).toLocaleString() + " stroops");
+  set("receipts", String(snap.receipts));
+  set("window", `${snap.window_ledgers} ledgers, started ${snap.window_start}`);
+  set("admin", snap.admin);
+  document.getElementById("fill").style.width = "50%";
+  document.getElementById("status").innerHTML = '<span class="err">live read failed (' + e.message +
+    '); showing the snapshot captured 2026-12-11 22:14 KST</span>';
 }
 </script>
 </body>
