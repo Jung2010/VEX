@@ -1,0 +1,5 @@
+{"cfg":"stateful_balanced_d5","sig_bytes":612,"us_per_verify":28.751}
+{"cfg":"stateful_unbalanced_d255_first","sig_bytes":548,"us_per_verify":28.664}
+{"cfg":"stateful_unbalanced_d255_last","sig_bytes":4619,"us_per_verify":57.190}
+{"cfg":"stateless_5777","sig_bytes":5777,"us_per_verify":161.774}
+{"cfg":"stateful_unbalanced_d8_first","sig_bytes":548,"us_per_verify":29.437}

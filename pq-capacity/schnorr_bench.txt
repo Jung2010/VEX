@@ -1,0 +1,2 @@
+schnorr_verify_us median 35.161 min 34.751 (n=20000 x5, coincurve 21.0.0 / libsecp256k1)
+sig_bytes 64
