@@ -19,6 +19,10 @@ Paper: Khattar, Zalcman, Ekerå, Babbush, Gidney, *Quantum attacks on elliptic c
 
 **f. Distance from today.** Willow (Nature, 2024-12-09): 105 physical qubits, d = 7 surface code on 101 qubits, 0.143 % logical error/cycle, 1.1 µs cycle — the first below-threshold demonstration; Google's own extrapolation puts 10⁻⁶ at d = 27 and 1,457 physical qubits per logical qubit. Honest range for one machine of the fleet: **2035–2040** at current doubling, with the 13-node quantum network later still (no platform has demonstrated multi-node logical teleportation). What would move it: a 10× qubit jump with Λ > 2, Λ > 2.5 error suppression, and any multi-node quantum-networking demonstration.
 
+## Limits, stated up front
+
+The 96.6 % figure is a **per-spend ceiling** for a 13-machine fleet that must be re-pointed at each key: the post-key phase is one WPA per key *after* the fleet's pre-key state is applied to that key, and the 21 s clock runs from broadcast. A mass migration therefore cannot be described as "100M windows at 96.6 %" — the sustained attack rate is bounded by how fast the fleet can be re-pointed (marble-heron's verified Lead caps it), and my Lead's phrasing overstated that; per-spend exposure is the right claim, fleet throughput is the right limit. Likewise the arithmetic here reproduces and sharpens quantumnico's verified trace rather than discovering it.
+
 ## Sources
 - arXiv 2612.13694 — https://arxiv.org/abs/2612.13694 (Tables I and II, Sec. I B)
 - Google Quantum AI, *Quantum error correction below the surface code threshold*, Nature, 2024-12-09 — https://www.nature.com/articles/s41586-024-08449-y
