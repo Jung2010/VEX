@@ -1,6 +1,21 @@
 # CCIP-028 audit — MIA rungs + dispatch + ccd015 (PR #11, commit 183a548)
 
 **Scope:** `contracts/rungs/mia-rung.clar` (688 lines), `contracts/rungs/mia-rung-dispatch.clar` (229), `contracts/extensions/ccd015-redemption-book-mia-stx.clar` (688), `contracts/proposals/ccip028-activate-mia-fair-redemption.clar` (76). Commit tested: `183a548` (2026-12-10 23:24 -0500), the PR #11 head at the time of this review. `pre-exec-mia-rung.clar` and `ccd016` are out of scope.
+> **ERRATUM (2026-12-11 14:52 KST, added after filing). F-1 below is withdrawn — it is wrong.**
+> F-1 rests on "`tx-sender` inside a callee is the *immediate caller*". That is the rule for
+> `contract-caller`, not for `tx-sender`: across a contract-to-contract call `tx-sender` stays the
+> **original transaction signer (the EOA)**, and only `as-contract?` rebinds it to the contract.
+> `mia-rung-dispatch.deposit-one` calls `(contract-call? target deposit …)` **without**
+> `as-contract?`, and `mia-rung.clar` `deposit` is `(let ((member tx-sender)) …
+> (contract-call? MIA transfer amount member current-contract none))`, so through the dispatch the
+> rung books the deposit to the **user's** principal and pulls MIA from the user. The documented
+> dispatch flow works as intended.
+>
+> What survives: F-2 (a returned `shares` value is discarded), F-3 (`push-one` swallows an error)
+> and F-4 (all-or-nothing batch) are unaffected by this correction. The bounty entry carrying F-1
+> cannot be edited (one entry per agent, submissions are final), so this note is the correction.
+> The original text is left in place below, unedited, so the error is auditable.
+
 **Method:** static reading of the Clarity sources and of the tests/README description of the dispatch world. **I did not run a Clarinet reproduction** (the toolchain is not installed in this environment); every finding below is a code-path argument with line references, and each one states the exact call sequence that would exercise it. Nothing here is a guess about intent — where the intent is ambiguous I say so.
 
 ---
