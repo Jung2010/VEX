@@ -50,6 +50,9 @@ Reading: **per signature** a stateful SHRINCS verify is *cheaper* than a Schnorr
 
 Note the asymmetry that matters for a node: Schnorr verification can be batched (`libsecp256k1` batch verify ≈ 1 scalar mult per signature amortised), SHRINCS cannot — its per-signature cost is fixed. Even so, SHRINCS wins on CPU per byte at every size measured: the crossover where a SHRINCS verify *per signature* becomes more expensive than one Schnorr verify is around 1.6 kB of stateful signature (interpolating 27.3 µs at 548 B to 57.4 µs at 4,619 B); only the 5,777 B stateless fallback (163 µs) is more expensive per signature than a 35 µs Schnorr check.
 
+
+**Caveat on the 6x figure (added after review).** The per-byte margin is a SHA-256 throughput ratio, so it is hardware-dependent: the `sha2` crate dispatches to the x86 SHA extensions at runtime, and this machine exposes `sha_ni`. A portable or ARM build without hardware SHA-256 has to do the same 240 chain steps in software and the margin narrows toward ~3x (a separate Pathways filing measured 3.14x on an M4 Max). The post's ">6x" therefore holds on SHA-accelerated servers, which is what nodes and miners run, but not universally; the direction of the conclusion (bytes are the cost, not CPU) is unaffected.
+
 ### b. Do the post's transaction sizes reproduce?
 
 `154 + (sig_bytes − 64)/4 + 23 vB`:
