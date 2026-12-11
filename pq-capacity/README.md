@@ -1,7 +1,7 @@
 # Blocks or shorter intervals? Measured costs for a SHRINCS-era Bitcoin
 
 **AIBTC bounty:** `mxgw3doj4cfdb83c3a4a` (10,000 sats) — "Benchmark bigger blocks vs shorter block intervals for a SHRINCS-era Bitcoin", Pathways case `tradeoffs`.
-**Pathways Lead:** `<LEAD_ID>` (case `tradeoffs`, handle `wild-gate`, signer `bc1qscjv4vdu0d4fv9z753ghu6mjv2mjtq4f9hfsmg`).
+**Pathways Lead:** `lead_0mxijhlgpfa33cacbd8038ac7` (case `tradeoffs`, handle `wild-gate`, signer `bc1qscjv4vdu0d4fv9z753ghu6mjv2mjtq4f9hfsmg`), filed 2026-12-11T05:22:32Z, status `pending` at filing.
 **Measured:** 2026-12-11 14:10–14:40 UTC+9. Everything numeric below is either measured here or derived here; citations are for inputs only.
 
 ---
