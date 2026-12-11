@@ -9,6 +9,13 @@ The limit is enforced by the contract, not by the agent's code.
 - **Contract:** `CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D`
 - **Explorer:** https://lab.stellar.org/r/testnet/contract/CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D
 
+## Live dashboard
+
+`web/index.html` reads `state()` from the deployed contract through `soroban-testnet.stellar.org`
+(no key, no signing) and renders cap / spent / remaining / receipts. Open it locally with any static
+server, or view the hosted copy. It is the same query the CLI makes with `stellar contract invoke --
+state`.
+
 ## What runs today (testnet, 2026-12-11)
 
 | step | transaction |
