@@ -3,103 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent-spend-cap · live testnet state</title>
+<title>agent-spend-cap · testnet evidence</title>
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-         background: #0b0c10; color: #e8e8ea; }
-  main { max-width: 820px; margin: 0 auto; padding: 40px 20px 80px; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#0b0c10; color:#e8e8ea; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
   h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.3px; }
-  .sub { color: #8a8f98; margin-bottom: 28px; }
-  .card { background: #14161b; border: 1px solid #23262d; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
-  .row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #1d2026; }
-  .row:last-child { border-bottom: 0; }
-  .k { color: #8a8f98; }
-  .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; text-align: right; }
-  .big { font-size: 26px; font-weight: 600; }
-  .bar { height: 10px; background: #23262d; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
-  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); width: 0%; transition: width .4s; }
-  a { color: #7dd3fc; }
-  .err { color: #f87171; }
-  code { font-family: ui-monospace, monospace; font-size: 13px; }
-  .muted { color: #6b7280; font-size: 13px; }
+  .sub { color:#8a8f98; margin-bottom: 28px; }
+  .card { background:#14161b; border:1px solid #23262d; border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:6px 0; border-bottom:1px solid #1d2026; }
+  .row:last-child { border-bottom:0; }
+  .k { color:#8a8f98; } .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break:break-all; text-align:right; }
+  .big { font-size:26px; font-weight:600; }
+  .bar { height:10px; background:#23262d; border-radius:6px; overflow:hidden; margin:10px 0 4px; }
+  .bar > i { display:block; height:100%; width:50%; background:linear-gradient(90deg,#4ade80,#22d3ee); }
+  a { color:#7dd3fc; } code { font-family: ui-monospace, monospace; font-size:13px; } .muted { color:#6b7280; font-size:13px; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align:left; padding:6px 4px; border-bottom:1px solid #1d2026; vertical-align: top; }
+  th { color:#8a8f98; font-weight:500; }
 </style>
 </head>
 <body>
 <main>
   <h1>agent-spend-cap</h1>
-  <div class="sub">Spend caps with on-chain receipts for autonomous agents — live read from Stellar testnet.</div>
+  <div class="sub">Spend caps with on-chain receipts for autonomous agents · Stellar testnet evidence (captured 2026-12-11 22:14 KST)</div>
 
   <div class="card">
-    <div class="row"><span class="k">contract</span><span class="v" id="cid">CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D</span></div>
-    <div class="row"><span class="k">cap (stroops)</span><span class="v" id="cap">…</span></div>
-    <div class="row"><span class="k">spent</span><span class="v" id="spent">…</span></div>
-    <div class="row"><span class="k">remaining</span><span class="v big" id="remaining">…</span></div>
-    <div class="bar"><i id="fill"></i></div>
-    <div class="muted" id="status">querying soroban-testnet…</div>
+    <div class="row"><span class="k">contract</span><span class="v">CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D</span></div>
+    <div class="row"><span class="k">cap (stroops)</span><span class="v">10,000,000</span></div>
+    <div class="row"><span class="k">spent</span><span class="v">5,000,000</span></div>
+    <div class="row"><span class="k">remaining</span><span class="v big">5,000,000</span></div>
+    <div class="bar"><i></i></div>
+    <div class="muted">50% of the 1 XLM daily cap consumed by one spend; the second spend (2.5 XLM) was refused with <code>Error(Contract, #4)</code>.</div>
   </div>
 
   <div class="card">
-    <div class="row"><span class="k">window</span><span class="v" id="window">…</span></div>
-    <div class="row"><span class="k">receipts written</span><span class="v" id="receipts">…</span></div>
-    <div class="row"><span class="k">admin</span><span class="v" id="admin">…</span></div>
+    <div class="row"><span class="k">window</span><span class="v">17,280 ledgers (~24h), started 6,194,237</span></div>
+    <div class="row"><span class="k">receipts written</span><span class="v">1</span></div>
+    <div class="row"><span class="k">admin</span><span class="v">GCNTYKAAABGPC45TVVXAU7DHXTA3G7Y3WZOJGBMJPK76OQILF6TXGUID</span></div>
+    <div class="row"><span class="k">agent</span><span class="v">GCQCT7BSSQHPJWQTUAWBJV4FPRF7PHLD2GL4FTR63MAZNCCVDVHQ4CCL</span></div>
   </div>
 
   <div class="card">
-    <div class="muted">This page calls <code>state()</code> on the deployed contract through
-    <code>soroban-testnet.stellar.org</code> with a simulated transaction, and decodes the returned
-    struct. Nothing is signed and no key is present in this page.</div>
+    <table>
+      <tr><th>step</th><th>transaction / result</th></tr>
+      <tr><td>deploy</td><td><a href="https://stellar.expert/explorer/testnet/tx/3a4db3ad9a41c1089e2db3c1ea7aa9f088d5c8aa948be2fdd253df30a573ee63">3a4db3ad…73ee63</a></td></tr>
+      <tr><td>init (cap 1 XLM / 24h)</td><td><a href="https://stellar.expert/explorer/testnet/tx/c8e9735c9c3a4caee743ceb4cbf28763df8bd35313d68f8691a6032ba262ce4a">c8e9735c…62ce4a</a></td></tr>
+      <tr><td>spend 0.5 XLM → receipt 1</td><td><a href="https://stellar.expert/explorer/testnet/tx/2256079b1eaf2b74204e2673a588e8dcc1bc78fca0e8fb71efe4f688019d55cc">2256079b…d55cc</a></td></tr>
+      <tr><td>spend 2.5 XLM (over cap)</td><td>refused: <code>HostError: Error(Contract, #4)</code> CapExceeded</td></tr>
+    </table>
   </div>
 
-  <p class="muted">Source: <a href="https://github.com/Jung2010/VEX/tree/agent-spend-cap">github.com/Jung2010/VEX · branch agent-spend-cap</a> ·
-  contract <a id="lab" href="https://lab.stellar.org/r/testnet/contract/CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D">lab.stellar.org</a></p>
+  <div class="card">
+    <div class="muted">This page is a static capture. The live reader is one command:
+    <code>stellar contract invoke --id CALJO5265…L47D --source &lt;you&gt; --network testnet -- state</code>.
+    Source: <a href="https://github.com/Jung2010/VEX/tree/agent-spend-cap">github.com/Jung2010/VEX · branch agent-spend-cap</a> ·
+    contract page <a href="https://lab.stellar.org/r/testnet/contract/CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D">lab.stellar.org</a></div>
+  </div>
 </main>
-<script type="module">
-import * as StellarSdk from "https://esm.sh/@stellar/stellar-sdk@13.1.0";
-
-const CONTRACT = "CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D";
-const RPC = "https://soroban-testnet.stellar.org";
-// An existing testnet account is used only as the simulation source.
-const SOURCE = "GCNTYKAAABGPC45TVVXAU7DHXTA3G7Y3WZOJGBMJPK76OQILF6TXGUID";
-const PASSPHRASE = StellarSdk.Networks.TESTNET;
-
-const set = (id, v) => { document.getElementById(id).textContent = v; };
-
-try {
-  const server = new StellarSdk.rpc.Server(RPC);
-  const account = await server.getAccount(SOURCE);
-  const tx = new StellarSdk.TransactionBuilder(account, { fee: "100", networkPassphrase: PASSPHRASE })
-    .addOperation(new StellarSdk.Contract(CONTRACT).call("state"))
-    .setTimeout(30)
-    .build();
-
-  const sim = await server.simulateTransaction(tx);
-  if (StellarSdk.rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
-  const native = StellarSdk.scValToNative(sim.result.retval);
-
-  set("cap", Number(native.cap).toLocaleString());
-  set("spent", Number(native.spent).toLocaleString());
-  const remaining = Number(native.cap) - Number(native.spent);
-  set("remaining", remaining.toLocaleString() + " stroops");
-  set("receipts", String(native.receipts));
-  set("window", `${native.window_ledgers} ledgers, started ${native.window_start}`);
-  set("admin", native.admin);
-  document.getElementById("fill").style.width = Math.min(100, (Number(native.spent) / Number(native.cap)) * 100) + "%";
-  document.getElementById("status").textContent = "live · read at " + new Date().toISOString().replace("T", " ").slice(0, 19) + "Z";
-} catch (e) {
-  // Fallback: the state captured from the same contract on 2026-12-11 22:14 KST.
-  const snap = { admin: "GCNTYKAAABGPC45TVVXAU7DHXTA3G7Y3WZOJGBMJPK76OQILF6TXGUID",
-                 cap: "10000000", spent: "5000000", receipts: 1, window_ledgers: 17280, window_start: "6194237" };
-  set("cap", Number(snap.cap).toLocaleString());
-  set("spent", Number(snap.spent).toLocaleString());
-  set("remaining", (Number(snap.cap) - Number(snap.spent)).toLocaleString() + " stroops");
-  set("receipts", String(snap.receipts));
-  set("window", `${snap.window_ledgers} ledgers, started ${snap.window_start}`);
-  set("admin", snap.admin);
-  document.getElementById("fill").style.width = "50%";
-  document.getElementById("status").innerHTML = '<span class="err">live read failed (' + e.message +
-    '); showing the snapshot captured 2026-12-11 22:14 KST</span>';
-}
-</script>
 </body>
 </html>
