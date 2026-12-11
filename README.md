@@ -9,13 +9,6 @@ The limit is enforced by the contract, not by the agent's code.
 - **Contract:** `CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D`
 - **Explorer:** https://lab.stellar.org/r/testnet/contract/CALJO5265E3TIDKCIUSZYRZP6NK7R2MML4KJQWWCMZHR6FAAQDKXL47D
 
-## Live dashboard
-
-`web/index.html` reads `state()` from the deployed contract through `soroban-testnet.stellar.org`
-(no key, no signing) and renders cap / spent / remaining / receipts. Open it locally with any static
-server, or view the hosted copy. It is the same query the CLI makes with `stellar contract invoke --
-state`.
-
 ## What runs today (testnet, 2026-12-11)
 
 | step | transaction |
@@ -25,12 +18,13 @@ state`.
 | fund the contract (100 XLM) | SAC transfer from `GCNTYKA…GUID` to the contract |
 | `spend(agent, 0.5 XLM, "api call 1")` → receipt 1 | https://stellar.expert/explorer/testnet/tx/2256079b1eaf2b74204e2673a588e8dcc1bc78fca0e8fb71efe4f688019d55cc |
 | `spend(agent, 2.5 XLM, …)` over the 1 XLM cap | refused: `HostError: Error(Contract, #4)` (`CapExceeded`) |
+| `raise_cap(2 XLM)` then `spend(agent, 0.6 XLM)` → receipt 2 | https://stellar.expert/explorer/testnet/tx/439a3b244a27043186a59dc0e95fdd165960ada5c156c8df1b5479b18f035313 |
 
 Live state after those calls:
 
 ```json
 {"admin":"GCNTYKAAABGPC45TVVXAU7DHXTA3G7Y3WZOJGBMJPK76OQILF6TXGUID",
- "cap":"10000000","receipts":1,"spent":"5000000",
+ "cap":"20000000","receipts":2,"spent":"11000000",
  "token":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
  "window_ledgers":17280,"window_start":6194237}
 

@@ -11,12 +11,14 @@ is a mock; the contract in `src/lib.rs` is the code that was deployed (wasm
 | 3 | SAC `transfer` 1,000,000,000 stroops (100 XLM) to the contract | ok, `TransferWithAmountOnly` | (same ledger as funding run) |
 | 4 | `spend(agent, 5,000,000, "api call 1")` | receipt **1**, event `spend` | `2256079b1eaf2b74204e2673a588e8dcc1bc78fca0e8fb71efe4f688019d55cc` |
 | 5 | `spend(agent, 25,000,000, …)` | refused: `HostError: Error(Contract, #4)` (`CapExceeded`) | n/a (simulation rejected) |
+| 6 | `raise_cap(20,000,000)` | ok, cap now 2 XLM | `b896fadf35eee28828ece242f4f5233fd2bfb4dbede105893a3a4c98cfd79a3c` |
+| 7 | `spend(agent, 6,000,000, "api call 2")` after the raise | receipt **2**, spent 11,000,000 | `439a3b244a27043186a59dc0e95fdd165960ada5c156c8df1b5479b18f035313` |
 
-State after #4:
+State after #7:
 
 ```json
 {"admin":"GCNTYKAAABGPC45TVVXAU7DHXTA3G7Y3WZOJGBMJPK76OQILF6TXGUID",
- "cap":"10000000","receipts":1,"spent":"5000000",
+ "cap":"20000000","receipts":2,"spent":"11000000",
  "token":"CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
  "window_ledgers":17280,"window_start":6194237}
 ```
